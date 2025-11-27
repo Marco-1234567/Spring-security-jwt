@@ -8,8 +8,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "users")
-public class User
-{
+public class User {
 
 
     @Id
@@ -23,12 +22,10 @@ public class User
 
     private String password;
 
-    public User()
-    {
+    public User() {
     }
 
-    public User(Long id, String username, String password, Set<Role> roles)
-    {
+    public User(Long id, String username, String password, Set<Role> roles) {
         this.id = id;
         this.username = username;
         this.password = password;
@@ -42,6 +39,10 @@ public class User
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
     private Set<Role> roles = new HashSet<>();
+
+
+    @Column(length = 1000)
+    private String refreshToken;
 
     public Long getId() {
         return id;
@@ -73,5 +74,13 @@ public class User
 
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
+    }
+
+    public String getRefreshToken() {
+        return refreshToken;
+    }
+
+    public void setRefreshToken(String refreshToken) {
+        this.refreshToken = refreshToken;
     }
 }

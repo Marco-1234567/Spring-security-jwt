@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
 
+import org.apache.coyote.Response;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,8 +18,8 @@ public class HelloController
     }
 
    @GetMapping("/admin")
-   public String admin()
+   public ResponseEntity<?> admin()
    {
-       return "Hello admin!";
+       return ResponseEntity.ok( "Hello admin!");
    }
 }

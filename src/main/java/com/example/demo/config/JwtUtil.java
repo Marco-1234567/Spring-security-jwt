@@ -19,10 +19,16 @@ public class JwtUtil {
                 .setSubject(username)
                 .claim("role", role)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 864000000))
+                .setExpiration(new Date(System.currentTimeMillis() + 30000))
                 .signWith(SignatureAlgorithm.HS256, secret)
                 .compact();
 
+    }
+
+    public String generateRefreshToken(String username) {
+        return Jwts.builder().setSubject(username).setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + 110000000))
+                .signWith(SignatureAlgorithm.HS256, secret).compact();
     }
 
     public Claims extractClaims(String token) {
